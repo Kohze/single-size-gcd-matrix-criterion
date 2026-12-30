@@ -1,0 +1,15 @@
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+28251b19e691d05e9e7f647a5a5c348197888c8c16876220f2cb6a89e72a4922  Certificate.lean
+'Certificate.eigen_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.support_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.upper_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Certificate.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+5554a3c5cf0aa0a06f15a3914c0fa3ff78a9e23d8e7d816507aef7cc078dc6d2  Grid.lean
+'Grid.compress_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.fourth_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.quadratic_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.negative_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.positive_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.squared_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.full_margin' depends on axioms: [propext, Classical.choice, Quot.sound]

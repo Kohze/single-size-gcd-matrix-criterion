@@ -1,0 +1,13 @@
+{
+  "log2N": 112,
+  "s": 2,
+  "d": 12545,
+  "uniform": 99,
+  "reduced": 736,
+  "mesh": 8192,
+  "lower_T": 487,
+  "lower_Z_times_1e6": 528877777,
+  "upper_Z_times_1e6": 528877778,
+  "upper_lambda_times_1e12": 1519466344860,
+  "lower_benchmark_times_1e6": 1519467
+}

@@ -1,0 +1,582 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{12344D}
+\definecolor{sea}{HTML}{076660}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=ink,linkcolor=ink,pdfencoding=auto,bookmarksopen=false]{hyperref}
+\hypersetup{
+  pdftitle={A single-size GCD matrix criterion for the Riemann hypothesis},
+  pdfauthor={Robin Gounder and Samuel Schmidt},
+  pdfsubject={Research preprint v1.0.0, 30 December 2026},
+  pdfkeywords={Gál matrices, Riemann hypothesis, spectral radius, localization, prime zeta function}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}A GCD matrix criterion for RH}
+\fancyhead[R]{\small\color{sea}R. Gounder and S. Schmidt}
+\fancyfoot[R]{\textcolor{ink}{\thepage}}
+\fancyfoot[L]{\footnotesize\color{ink}30 December 2026}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\asym}{\asymp}
+\newcommand{\ex}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\quad}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.2em}
+\widowpenalty=10000 \clubpenalty=10000 \raggedbottom
+\allowdisplaybreaks[2]
+\title{\vspace{-32pt}\bfseries\color{ink}A single-size GCD matrix criterion\\[3pt] for the Riemann hypothesis}
+\author{Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\\[4pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{\small Research preprint v1.0.0\quad 30 December 2026\vspace{-5pt}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Av}{\mathcal A}
+\newcommand{\lii}{\operatorname{li}_2}
+\newcommand{\half}{\tfrac12}
+\newcommand{\err}{\mathcal E}
+\newcommand{\zz}{\frac{\zeta'}{\zeta}}
+\DeclareMathOperator{\Ei}{Ei}
+\newcommand{\Lstar}{L_{\rm p}}
+\newcommand{\LiTwo}{\operatorname{li}_2}
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+We give an eventual inequality equivalent to the Riemann hypothesis using the largest eigenvalue of a finite rational matrix chosen from an explicit family. At each size the benchmark depends only on ordinary real integrals and $15/\pi^2$. A prescribed Rayleigh quotient on a single set of divisors suffices. For any fixed positive integer $k$ it suffices to test sizes $N=2^{m^k}$ for all sufficiently large integers $m$. If the hypothesis fails, the inequality changes direction infinitely often even along these sizes. The growth exponent of the discrepancy recovers the supremum of the real parts of the nontrivial zeta zeros. We also show that all sufficiently large fixed matrix exponents produce both signs unconditionally.
+\par\medskip\noindent\textit{Keywords.} GCD matrix, Riemann hypothesis, spectral radius, prime squares, oscillation.
+\end{abstract}
+
+\section{A finite test}
+
+For $N\ge2$ let $P_{N-1}$ be the product of the first $N-1$ primes. Among all choices of $N$ distinct divisors $a_1,\ldots,a_N$ of $P_{N-1}$, let $\Lambda_2(N)$ be the largest possible top eigenvalue of
+\[
+ \left(\frac{\gcd(a_i,a_j)^4}{a_i^2 a_j^2}\right)_{1\le i,j\le N}.
+\]
+Define $x(v)=0$ for $v\ge1$ and let $x(v)$ be the positive solution of $x/\sinh x=v$ for $0<v<1$. Put
+\[
+ a(v)=\sech x(v),\qquad \HH(v)=\log(2\cosh x(v))-x(v)\tanh x(v).
+\]
+There is a unique $T>0$ with
+\begin{equation}\label{T}
+ \int_2^\infty \HH((T/t)^2)\frac{\dd t}{\log t}=\log N .
+\end{equation}
+
+\begin{theorem}\label{first}
+The Riemann hypothesis is equivalent to the eventual inequality
+\begin{equation}\label{firstineq}
+ \boxed{\displaystyle
+ \Lambda_2(N)>\frac{15}{\pi^2}
+ \exp\left(-\int_2^\infty\frac{1-a((T/t)^2)}{t^2\log t}\dd t\right).}
+\end{equation}
+It is also equivalent to \eqref{firstineq} holding at $N=2^{m^k}$, for any fixed positive integer $k$ and every sufficiently large integer $m$. Under RH the logarithm of the ratio of the two sides is $\asymp T^{-3/2}/\log T$. If RH fails, both strict signs occur infinitely often along the displayed subsequence.
+\end{theorem}
+
+Corollary~\ref{one} removes both the support search and eigenvalue optimization. Its vector uses $1+\lceil(\log_2 N)^2\rceil$ primes. Even this version can involve a very large number of divisors.
+
+\subsection{The general statement}
+Fix $s>1/2$. Let $\Lambda_s(N)$ be defined as above with entries $(\gcd(a_i,a_j)^2/(a_ia_j))^s$. Write $A_N=\log\Lambda_s(N)$. For $v>0$ put
+\[
+ H(u)=-u\log u-(1-u)\log(1-u),\qquad
+ \Phi(v)=\max_{0\le u\le1}\{2v\sqrt{u(1-u)}-H(u)\}.
+\]
+Here $0\log0=0$. Parametrizing $u=(1+\ee^{2x})^{-1}$ for $x\ge0$ gives derivative $(x-v\sinh x)/\cosh^2 x$ of the maximand. Hence $x(v)$ gives a maximizer, $\Phi'=a$ and $\HH=v\Phi'-\Phi$. At $v\ge1$ we have $\Phi(v)=v-\log2$. Since $H(u)\ge\min(u,1-u)$, the reward is at most $2v\sqrt{H(u)}$. Thus
+\[
+ 0\le\Phi(v)\le\min(v,v^2),\qquad 0\le\HH(v)\le\min(\log2,4v^2).
+\]
+For $X>0$ and $y=X^{-s}$ define
+\begin{align*}
+ F(X)&=y\sum_p\Phi((X/p)^s),&
+ F_0(X)&=y\int_2^\infty\Phi((X/t)^s)\frac{\dd t}{\log t},\\
+ \Lstar(X)&=\sum_p\HH((X/p)^s),&
+ L_0(X)&=\int_2^\infty\HH((X/t)^s)\frac{\dd t}{\log t}.
+\end{align*}
+The sums run over primes. For $L>0$ set $g_0(L)=\inf_{X>0}\{F_0(X)+X^{-s}L\}$. As functions of $y$, $F$ and $F_0$ have derivatives $-\Lstar$ and $-L_0$ by the local bounds and differentiation of $y\Phi(t^{-s}/y)$. Both entropies increase continuously and strictly in $X$ from zero to infinity. In particular $g_0$ is evaluated at the unique solution $T=T(L)$ of $L_0(T)=L$. This proves the assertion accompanying \eqref{T}.
+
+Use the real exponential integral $\Ei(x)=\gamma_{\rm E}+\log|x|+\sum_{j\ge1}x^j/(j\,j!)$ for real $x\ne0$, with Euler's constant $\gamma_{\rm E}$. Define the continuous constant
+\begin{equation}\label{constant}
+ B_s=\begin{cases}
+ \log|\zeta(s)|-\log\zeta(2s)+\Ei((1-s)\log2),&s\ne1,\\
+ \gamma_{\rm E}+\log\log2-\log\zeta(2),&s=1.
+ \end{cases}
+\end{equation}
+At $s=1$ the logarithmic singularities cancel. The zeta values below one in \eqref{constant} can be evaluated by the alternating Dirichlet series divided by $1-2^{1-s}$.
+
+\begin{theorem}\label{family}
+Let $\Theta$ be the supremum of the real parts of the nontrivial zeros of $\zeta$. Fix $1/2<s\le22$. The eventual positivity of
+\begin{equation}\label{gap}
+ \Delta_N=A_N-g_0(\log N)-B_s
+\end{equation}
+is equivalent to RH. The equivalence remains true along every increasing sequence $N_j\to\infty$ of integers with, for some fixed $0<\delta<1$,
+\[
+ \log N_{j+1}-\log N_j=O((\log N_j)^{1-\delta}).
+\]
+Under RH, $\Delta_N\asymp_s T^{1/2-s}/\log T$ with $T=T(\log N)$. For any fixed $s>1/2$, including $s>22$, if $\Theta>1/2$, then along each such sequence, for every $1/2<\theta<\Theta$,
+\[
+ \limsup_{j\to\infty} T_j^{s-\theta}\Delta_{N_j}=+\infty,\qquad
+ \liminf_{j\to\infty} T_j^{s-\theta}\Delta_{N_j}=-\infty,\qquad T_j=T(\log N_j).
+\]
+For every fixed $s>1/2$ one has unconditionally
+\begin{equation}\label{recover}
+ \boxed{\displaystyle \limsup_{j\to\infty}
+ \frac{\log(1+T_j^s|\Delta_{N_j}|)}{\log T_j}=\Theta .}
+\end{equation}
+\end{theorem}
+
+At the minimizing $T$, $g_0(\log N)=\int_2^\infty a((T/t)^s)t^{-s}\dd t/\log t$. For $s>1$, $\Ei((1-s)\log2)=-\int_2^\infty t^{-s}\dd t/\log t$. Thus \eqref{firstineq} follows from Theorem~\ref{family} and $\zeta(2)/\zeta(4)=15/\pi^2$. The upper endpoint $22$ is a convenient choice obtained from an absolute estimate over zeros. We do not claim a transition there. Theorem~\ref{large} below shows that eventual positivity fails for all sufficiently large fixed $s$, even on RH. To check the mesh for $2^{m^k}$, take first differences of $m^k\log2$ and choose $0<\delta<1/k$.
+
+\heading{Context.}
+The GCD-sum and spectral background includes Aistleitner, Berkes and Seip~\cite{ABS} and Lewko and Radziwi\l\l~\cite{LR}. The binary entropy optimization already occurs in~\cite{weighted}. Pintz~\cite{Pintz} and Johnston~\cite{Johnston} study the sign of the integrated prime-counting error. The contribution from prime squares is central here as well. Earlier work in this project used comparisons across scales. We instead regularize the constant at the real point $s$ and control the error from sampling on sparse grids. A companion preprint~\cite{airy} gives a sharper two-sided Airy estimate. Section~\ref{spectral} proves the weaker precision needed here independently of that result.
+
+
+\section{Spectral accuracy near the optimal size}\label{spectral}
+
+\begin{lemma}\label{finite}
+The finite definition of $\Lambda_s(N)$ gives the same value as taking the supremum over all $N$ distinct squarefree positive integers.
+\end{lemma}
+\begin{proof}
+A finite set of squarefree integers lies in a cube of prime indicators. The matrix is a restriction of the tensor product of matrices with diagonal one and off-diagonal $p^{-s}$. Extend a nonnegative test vector by zeros. In each pair differing only in one coordinate, put the larger value on the zero side. The quadratic form does not decrease. Indeed between two parallel pairs the two-site contribution equals $p^{-s}$ times the product of the pair sums plus $(1-p^{-s})$ times the matched dot product, multiplied by a common nonnegative weight from other coordinates. Matching the two larger values maximizes that dot product. Sorting one coordinate preserves previous coordinate inequalities since maximum and minimum are increasing in each argument. The resulting support is a downset, so each used coordinate requires a distinct singleton in addition to the origin. At most $N-1$ coordinates remain. Relabel the used primes in increasing order by the first primes. Every entry increases weakly, and unused support positions can be padded by zeros. This proves the claim.
+\end{proof}
+
+Put $n=n(X)=X/\log X$ for large $X$, and let
+\[
+ C_s=\sum_p\{\log(1+p^{-s})-p^{-s}\}.
+\]
+The following estimates are unconditional. We use $\pi(T)\ll T/\log T$ to sum dyadic tails, and the prime number theorem to ensure $\asymp n$ primes in $[2X,4X]$. In particular
+\begin{equation}\label{size}
+ \Lstar(X)\sim L_0(X)\sim \kappa_s n,\qquad
+ \kappa_s=\int_0^\infty \HH(u^{-s})\dd u>0.
+\end{equation}
+This follows by first restricting $p/X$ or $t/X$ to a compact interval and then using the entropy bounds at both ends.
+
+\begin{lemma}\label{local}
+With $L=\log N$ we have for large $X$
+\begin{equation}\label{ub}
+ A_N\le C_s+F(X)+y L+O_s(y^2 n).
+\end{equation}
+At $X=X(L)$ defined by $\Lstar(X)=L$,
+\begin{equation}\label{lb}
+ A_N=C_s+F(X)+yL+O_s(yn^{3/8}+y^2n).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $t_p=p^{-s}$ and $v_p=t_p/y$. On a single bit, the bilinear norm on $\ell^q\times\ell^q$ for $q=2/(1+y)$ equals the quadratic maximum by positive definiteness. Normalize a nonnegative test to $(\sqrt{1-u},\sqrt u)$. Its squared $q$-norm is at least $\exp(yH(u))$ by Jensen. With $b=2\sqrt{u(1-u)}$ the log norm is bounded by the maximum of $\log(1+t_pb)-yH(u)$, hence by $y\Phi(v_p)$. For $t_p\ge2y$ use instead
+\[
+ \log(1+t_pb)\le\log(1+t_p)-\frac{t_p}{1+t_p}(1-b)
+ \le\log(1+t_p)-y(\log2-H(u)),
+\]
+since $\Phi(1)=1-\log2$. This supplies the correction $\log(1+t_p)-t_p$ for these sites. For the other sites the correction costs $\ll\sum_{t_p<2y} t_p^2\ll_s y^2 n$. Iterate the bilinear bounds over the prime coordinates by taking the $q$-norm of each slice. All entries are nonnegative. Unused local norms are at least one, and the squared $q$-norm of a Euclidean unit vector with support $N$ is at most $N^y$. This proves \eqref{ub}.
+
+For the other direction truncate the primes at a sufficiently large finite cutoff beyond $4X$ so that the omitted entropy is below one and the omitted absolute corrections and $F$ total less than $y$. In the following calculations sums and products are truncated. Take the product law $\mu$ with bit probabilities $u_p=(1+\ee^{2x(v_p)})^{-1}$ and put $I=-\log\mu$. The mean of $I$ differs from $L$ by at most one, the variance is $\asymp_s n$, and the third absolute centered moments of the increments sum to $O_s(n)$. The variance lower bound follows on $[2X,4X]$. For both upper bounds the primes through $X$ have constant information. Above $X$ use $u_p\le4v_p^2$ and $u_p(1+|\log u_p|^3)\ll_\delta v_p^{2-\delta}$ with $s(2-\delta)>1$.
+
+Take $w=n^{3/8}$ and $b=(1-|I-L+w|/w)_+$. The test $\sqrt\mu\, b$ has at most $N$ nonzero entries since its positive entries require $\mu\ge\ee^{-L}$. Its squared norm $m=\ex_\mu b^2$ is $\gg_s w/\sqrt n$ by the Berry--Esseen inequality~\cite{Petrov} on the middle half of $[L-2w,L]$. The normal approximation has distribution function error $O_s(n^{-1/2})$.
+
+Let $T_p$ denote the flip at $p$ and $f=\sqrt\mu\, b/\sqrt m$. The matrix logarithm of the full product cube is
+\[
+ \sum_p\left(\tfrac12\log(1-t_p^2)\,\mathrm{Id}+
+ \operatorname{arctanh}(t_p)T_p\right).
+\]
+Jensen on its spectral measure bounds the log Rayleigh quotient below by the expectation of this matrix logarithm. At $p\le X$ the vector is invariant under the flip. Above $X$ the flip has nonnegative expectation, and $\operatorname{arctanh}(t_p)-t_p\ll_s t_p^3$. Thus
+\begin{equation}\label{jensen}
+ \log\langle Kf,f\rangle\ge C_s+\sum_p t_p\langle T_p f,f\rangle-O_s(y^3 n).
+\end{equation}
+Here $K$ denotes the full matrix on the truncated cube. In this calculation $\frac12\log(1-t^2)+\operatorname{arctanh}t=\log(1+t)$.
+
+For a sample $\xi$ let $\xi^p$ flip bit $p$, put $I_p=-\log\mu_p(\xi_p)$ and $r_p=\sqrt{\mu(\xi^p)/\mu(\xi)}$. The optimizer gives
+\[
+ v_p(r_p-a(v_p))=I_p-H(u_p).
+\]
+Both sides have mean zero and the same difference between their values at one and zero. By pairing the two endpoints of each fiber,
+\[
+ \sum_p t_p\langle T_p f,f\rangle
+ =F(X)+\frac{y\ex_\mu I b^2}{m}
+ -\frac ym\sum_p v_p\sqrt{u_p(1-u_p)}\,\ex_{-p}(b_1-b_0)^2 .
+\]
+Here $\ex_{-p}$ averages over the other bits. The middle term is at least $y(L-2w)$. The last term in absolute value is $\ll_s yn/(mw^2)$ since $|b_1-b_0|\le2x(v_p)/w$ and $\sum v_p\sqrt{u_p}x(v_p)^2\ll_s n$ by the same dyadic estimate. Now $n^{3/2}/w^3=w$. Restoring the tails in \eqref{jensen} proves \eqref{lb}.
+\end{proof}
+
+
+\subsection{One prescribed matrix and one prescribed vector}\label{construct}
+
+The extremum in Theorem~\ref{first} can be replaced by an explicit construction. Let $s>1/2$ and choose $B>2s/(2s-1)$. Write $L=\log N$ and
+\[
+ d=1+\lceil (L/\log2)^B\rceil .
+\]
+Use the first $d$ primes, and let $Z$ be the unique positive solution of
+\[
+ \sum_{j=1}^d \HH((Z/p_j)^s)=L.
+\]
+Indeed the left side increases strictly until reaching $d\log2>L$ and then stays constant. On the divisors of $p_1\cdots p_d$ take the independent product law $\mu$ of prime indicators with probabilities $u_j=(1+\ee^{2x((Z/p_j)^s)})^{-1}$. Put $I(a)=-\log\mu(a)$ and
+\[
+ \mathcal S_N=\{a:I(a)\le L\},\qquad
+ f(a)=\sqrt{\mu(a)}\left(1-\frac{|I(a)-L+w|}{w}\right)_+,\qquad
+ w=L^{3/8}.
+\]
+The support set $\mathcal S_N$ is nonempty since $\ex_\mu I=L$, and $|\mathcal S_N|\le N$ by counting masses at least $1/N$. It is a downset for divisibility. Define $K_N$ by the entries of the GCD matrix on $\mathcal S_N$. Write $R_N=\langle f,K_N f\rangle/\langle f,f\rangle$ on this set, taking $R_N=1$ if the test vanishes.
+
+\begin{corollary}\label{one}
+Every assertion of Theorem~\ref{family} remains valid with $A_N$ replaced by either $\log\lambda_{\max}(K_N)$ or $\log R_N$. In particular \eqref{firstineq} is an RH criterion with either $\lambda_{\max}(K_N)$ or $R_N$ on the left, taking $s=B=2$. At $N=2^{m^k}$ this uses just $1+m^{2k}$ primes. The benchmark still uses $N$, even if the constructed matrix has fewer rows.
+\end{corollary}
+\begin{proof}
+Write $X=X(L)$ and $y=X^{-s}$. By \eqref{size} one has $X\asymp_s L\log L$. Uniformly for $Y\in[X,2X]$ the omitted entropy and the omitted sum of $\Phi$ are bounded by
+\[
+ O_s(X^{2s} d^{1-2s})=o(1)
+\]
+by comparison with the integer tail. The omitted $C_s$ costs $O_s(d^{1-2s})=o(y)$. Thus $X\le Z\le2X$ for large $L$ by \eqref{size}, and $p_d>4Z$. All estimates in the construction of \eqref{lb} apply at $Z$, since the entropy has been matched exactly and $w\asymp_s n(Z)^{3/8}$. In particular the vector is eventually nonzero. We obtain
+\begin{align*}
+ A_N\ \ge\ \log\lambda_{\max}(K_N)\ \ge\ \log R_N
+ &\ge C_s+F(Z)+Z^{-s}L-O_{s,B}(yn^{3/8}+y^2n)\\
+ &\ge C_s+g_{\rm p}(L)-O_{s,B}(yn^{3/8}+y^2n),
+\end{align*}
+where $n=n(X)$. The first inequality uses Lemma~\ref{finite} and padding. The infimum $g_{\rm p}$ is defined just below. By \eqref{ub} at $X$, the two replacements thus cost only $O_{s,B}(yn^{3/8}+y^2n)$, smaller than the scale $X^{-s}\sqrt X/\log X$ throughout. This proves the corollary once Theorem~\ref{family} is established.
+\end{proof}
+
+\subsection{Moving to a sparse grid}
+For $L>0$ define $g_{\rm p}(L)=\inf_{X>0}(F(X)+X^{-s}L)$, with minimizer $X(L)$. Both profiles $g_i$ for $i=0,{\rm p}$ satisfy the following estimate with $U_i$ the inverse of $L_i$. If $L'=L_i(X)+h$ with $|h|\le C n^{1-\delta}$, then
+\begin{equation}\label{sample}
+ 0\le F_i(X)+X^{-s}L'-g_i(L')\ll_{s,C} X^{-s}h^2/n,\qquad F_{\rm p}=F .
+\end{equation}
+Indeed on $[X/2,2X]$ the contributions of $t$ or $p$ in $[4X,8X]$ alone give an increase of at least $c_s n$ per unit of log scale. This follows by differentiating there, since $v\HH'(v)=v^2\Phi''(v)$ is positive and bounded below on the resulting compact interval inside $(0,1)$. Other contributions are nondecreasing. Thus $|\log(U_i(L')/X)|\ll_s |h|/n$. As functions of the penalty variable $Y$, $F_i(Y^{-1/s})+YL'$ have derivative $L'-L_i(Y^{-1/s})$ of magnitude at most $|h|$ between the two relevant penalties. Integration proves \eqref{sample}. In particular the bound is $O_s(X^{-s}\sqrt n)$ for $h=O(n^{3/4})$. We give both a direct argument using this estimate and an extension to coarser meshes.
+
+
+\section{The real constant and the converse}\label{real}
+
+Define
+\[
+ R_s=B_s-C_s,\qquad
+ U(X)=X^s(F(X)-F_0(X)-R_s).
+\]
+We will use
+\begin{equation}\label{mult}
+ A(z)=\int_0^1 v^{1-z/s}\dd\Phi'(v),\qquad
+ M_s(z)=\frac{s A(z)}{z(z-s)} .
+\end{equation}
+For $s<\Re z<2s$ the Mellin integral of $\Phi(u^s)$ against $u^{-1-z}\dd u$ equals $M_s(z)$ by two integrations by parts. The inequalities above give the endpoint terms, and $\Phi'(v)=O(v)$ at zero. In particular $A(s)=1$.
+
+\begin{lemma}\label{now}
+$A$ is holomorphic and zero-free in $\Re z<2s$. Also $|A(z)|\le A(\Re z)$ there.
+\end{lemma}
+\begin{proof}
+With $w=-\log v=\log(\sinh x/x)$, direct differentiation gives
+\[
+ d(w)=\Phi''(v)=\frac{\tanh^3 x}{x-\tanh x},\qquad
+ A(z)=\int_0^\infty \ee^{-(2-z/s)w}d(w)\dd w.
+\]
+Writing $b=\tanh x$, we have $1/d=\sum_{j\ge0}b^{2j}/(2j+3)$. Therefore $d$ decreases from three to zero. Integration by parts gives
+\[
+ (2-z/s)A(z)=3-\int_0^\infty \ee^{-(2-z/s)w}(-\dd d(w)).
+\]
+The integral has modulus strictly below three, and the other bound is immediate.
+\end{proof}
+
+For $\Re z>1$ put $P(z)=\sum_p p^{-z}$, $l(z)=\int_2^\infty t^{-z}\dd t/\log t$ and $Q=P-l$. The derivative
+\[
+ Q'(z)=\zz(z)-\sum_{j\ge2}P'(jz)+\frac{2^{1-z}}{z-1}
+\]
+continues meromorphically to $\Re z>1/2$. The sum converges locally normally there. The real singularity at one is removable. The function $\zeta$ has no real zero on $(1/2,\infty)$ by the alternating series and the Euler product. Thus $Q$ continues locally along this real interval. Its value at $s$ is precisely $R_s$. Indeed for real $s>1$,
+\[
+ C_s+P(s)=\sum_p\log(1+p^{-s})=\log\frac{\zeta(s)}{\zeta(2s)},\qquad
+ l(s)=-\Ei((1-s)\log 2).
+\]
+The series for $C_s$ is real analytic for $s>1/2$, and the singularities in \eqref{constant} cancel real analytically at one. This proves the claimed identity along the entire real interval.
+
+\begin{proposition}\label{osc}
+If $\zeta(\rho)=0$ with $\Re\rho=\beta>1/2$ and $\rho$ nontrivial, then for every $1/2<\theta<\beta$ the function $U(X)/X^\theta$ is unbounded in both signs as $X\to\infty$.
+\end{proposition}
+\begin{proof}
+For $\max(1,s)<\Re z<2s$, Fubini gives
+\begin{equation}\label{landau}
+ \int_1^\infty U(X)X^{-1-z}\dd X=M_s(z)Q(z)-\frac{R_s}{z-s}+h(z)
+\end{equation}
+where $h$ is holomorphic in $\Re z<2s$. It removes the integral of $X^s(F-F_0)$ from zero to one, where that function is $O_s(X^{2s})$. Since $\operatorname{Res}_{z=s} M_s=1$ and $Q(s)=R_s$, the right side continues along the real axis through $s$, including when $s=1$. At $\rho$ the continuation of $Q$ has a logarithmic singularity of coefficient equal to the multiplicity, since $Q'$ has that residue. By Lemma~\ref{now}, $M_s(\rho)\ne0$.
+
+If the conclusion failed, a function $C X^\theta\pm U(X)$ would be eventually nonnegative. The abscissa of convergence of its transform would be at most $\max(1,s)$ and at least $\beta$. For the latter bound, convergence further left would give holomorphy in a half-plane containing $\rho$. Continue \eqref{landau} from the initial strip to a punctured neighborhood of $\rho$ inside that half-plane along a path avoiding the discrete singularities. The logarithm there contradicts holomorphy.
+
+The transform would thus be regular at its real abscissa by \eqref{landau}, which violates Landau's principle. Indeed discard a compact initial interval and expand at a real point just to the right of the abscissa in powers of the displacement to the left. The Taylor coefficients are integrals with nonnegative factors $(\log X)^j/j!$. Regularity at the abscissa gives a disk extending beyond it, so monotone convergence implies convergence of the defining integral further left.
+\end{proof}
+
+\heading{Transfer to the specified sizes.}
+Let $L_j=\log N_j$. First take $\delta\ge1/4$. For any large $X$ choose $L_j$ nearest to $L_0(X)$. Then $|L_j-L_0(X)|\ll n^{3/4}$, $T_j\sim X$ and, by \eqref{ub} and \eqref{sample},
+\[
+ \Delta_{N_j}\le X^{-s}\big(U(X)+O_s(\sqrt n+yn)\big).
+\]
+For the opposite sign choose $L_j$ nearest to $\Lstar(X)$. Again $|L_j-\Lstar(X)|\ll n^{3/4}$ and both $X(L_j)$ and $T_j$ are asymptotic to $X$ by \eqref{size}. Apply \eqref{lb} at $X(L_j)$ and \eqref{sample} to $g_{\rm p}$, bounding $g_0(L_j)$ above at $X$. This gives
+\[
+ \Delta_{N_j}\ge X^{-s}\big(U(X)-O_s(\sqrt n+yn)\big).
+\]
+Constants may also depend on the grid. Both costs are $o(X^\theta)$ inside the parentheses. Apply Proposition~\ref{osc} to any zero with real part above $\theta$ to obtain the claimed oscillations on these grids. Without RH there is such a right-half zero by the functional equation.
+
+
+\subsection{The growth exponent and coarser meshes}\label{fine}
+
+For general $\delta>0$ the cost $h^2/n$ may be too large. Instead we estimate the variation of $U$. With $\mathcal D=X\,\dd/\dd X$ one has
+\begin{equation}\label{diff}
+ \mathcal D U=sU+s(\Lstar-L_0),\qquad
+ |U|+|\mathcal D U|\ll_s X^\Theta \log^2(2X)\quad (X\ge2).
+\end{equation}
+To see this, write $E(t)=\pi(t)-\int_2^t\dd r/\log r$ on $[2,\infty)$ and extend by zero on the left. The classical estimate
+\[
+ E(t)=O(t^\Theta\log(2t))
+\]
+follows from the truncated explicit formula for $\psi$~\cite{Titch}. Indeed use half-integers $t$ and height comparable to $t$. The error is $O(\log^2(2t))$, and $\sum_{|\Im\rho|\le 2t}1/|\rho|\ll \log^2(2t)$ by zero counting~\cite{HSW}. Restore general $t$ by monotonicity, remove the higher prime powers at cost $O(\sqrt t\log^2(2t))$, and apply partial summation. When $\Theta=1$ the bound is immediate.
+
+Integration against $\dd E(t)$ gives $\Lstar-L_0\ll_s X^\Theta\log(2X)$. In detail, integrate by parts and use that the entropy kernel is constant through $X$ and its derivative is $O_s((X/t)^{2s}/t)$ for $t>X$ by the formula for $\Phi''$ in Lemma~\ref{now}. Here $2s>\Theta$. The identity in \eqref{diff} follows by differentiation. For $s\le\Theta$, integration of the identity for $X^{-s}U$ from two gives the stated bound, with an extra logarithm allowed when $s=\Theta$. For $s>\Theta$ use infinity as the endpoint. Indeed $Q(s)=\int_{[2,\infty)}t^{-s}\dd E(t)$ by analytic continuation in $\Re z>\Theta$, using integration by parts. The same operation on $F-F_0$ gives its convergence to $Q(s)$ by dominated convergence, since the differentiated kernel in $t$ is $-s t^{-s-1}a((X/t)^s)$. This establishes \eqref{diff}.
+
+For each $L_j$ put $X_j=X(L_j)$. The one-sided comparisons at the two exact minimizers give, with $e_s(t)=n(t)^{3/8}+t^{-s}n(t)$,
+\begin{equation}\label{squeeze}
+ X_j^{-s}\big(U(X_j)-O_s(e_s(X_j))\big)\le\Delta_{N_j}
+ \le T_j^{-s}\big(U(T_j)+O_s(e_s(T_j))\big).
+\end{equation}
+Indeed use \eqref{lb} and bound $g_0$ at $X_j$ for the lower estimate. Use \eqref{ub} at $T_j$ for the upper estimate. As $T_j\sim X_j$, this proves the upper bound in \eqref{recover}.
+
+Suppose $\Theta>1/2$. Choose $\theta'$ strictly between $\max(\theta,\Theta-\delta)$ and $\Theta$. There exists a zero to the right of $\theta'$ by the definition of supremum. For the negative oscillations of Proposition~\ref{osc} with exponent $\theta'$, choose $L_j$ nearest to $L_0(X)$, and for the positive ones choose $L_j$ nearest to $\Lstar(X)$. In the first case $|\log(T_j/X)|\ll n^{-\delta}$ and in the second $|\log(X_j/X)|\ll n^{-\delta}$ by the inverse estimate in the proof of \eqref{sample}. Consequently the relevant value of $U$ differs from $U(X)$ by
+\[
+ O_s(X^\Theta\log^2(2X)n^{-\delta})=o_s(X^{\theta'}).
+\]
+In each case \eqref{squeeze} transfers the desired sign and size. This proves both oscillations and \eqref{recover} for $\Theta>1/2$. It does not require the supremum to be attained.
+
+\section{The bias under RH}
+
+Write $\rho=1/2+i\gamma$ for the nontrivial zeros with repetitions. Put
+\[
+ J_s(z)=\frac{s A(z)}{z(s-z)},\qquad b_s=\frac{J_s(1/2)}2=\frac{s A(1/2)}{s-1/2}>0 .
+\]
+\begin{theorem}\label{explicit}
+Assume RH. For each fixed $s>1/2$,
+\begin{equation}\label{explicitU}
+ U(X)=\frac{\sqrt X}{\log X}
+ \left(b_s+\sum_\rho J_s(\rho)X^{i\gamma}+O_s(1/\log X)\right).
+\end{equation}
+The series converges absolutely and uniformly in $X>0$ and
+\begin{equation}\label{margin}
+ \sum_\rho |J_s(\rho)|\le b_s \max(1/2,s-1/2)
+ (2+\gamma_{\rm E}-\log(4\pi)).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Let $\LiTwo(t)=\int_2^t\dd u/\log u$ and $E(t)=\pi(t)-\LiTwo(t)$ for $t\ge2$, extended by zero to the left. RH implies $E(t)=O(\sqrt t\log t)$ by the classical conditional prime number theorem. Hence the Stieltjes integral $\int_{[2,\infty)}t^{-z}\dd E(t)$ continues $Q$ to the half-plane $\Re z>1/2$ by integration by parts. Subtraction of $Q(s)$ therefore yields
+\begin{equation}\label{Uform}
+ U(X)=-\int_{[2,\infty)} f(t/X)\dd E(t),\qquad
+ f(u)=u^{-s}-\Phi(u^{-s}).
+\end{equation}
+For $s\le1$ the integral is understood by truncation, using the cancellation in $E$. The kernel is constant $\log2$ for $u\le1$. Its derivative is continuous through one, and $f^{(j)}(u)=O_s(u^{-s-j})$ for $u>1$ and $0\le j\le2$. Thus $\int_1^\infty u^{3/2}(1+\log u)|f''(u)|\dd u<\infty$.
+
+\heading{Integrated prime counting.}
+With $\psi(t)=\sum_{p^k\le t}\log p$ and $\vartheta(t)=\sum_{p\le t}\log p$, the classical integrated explicit formula, as used in~\cite{Johnston}, gives
+\[
+ \int_2^T(\psi(t)-t)\dd t=-\sum_\rho\frac{T^{1+\rho}}{\rho(1+\rho)}+O(T).
+\]
+The series after division by $T^{3/2}$ is absolutely convergent. From $\psi(t)=t+O(\sqrt t\log^2(2t))$ under RH and the elementary estimate on higher powers,
+$\psi(t)-\vartheta(t)=\sqrt t+O(t^{1/3}\log^2(2t))$. Thus the primitive $R(T)=\int_2^T(\vartheta(t)-t)\dd t$ has the displayed zero sum with the additional term $-\frac23T^{3/2}$ and error $O(T^{4/3}\log^2(2T))$.
+
+Partial summation gives
+\[
+ E(t)=\frac{\vartheta(t)-t}{\log t}+\frac2{\log2}
+ +\int_2^t\frac{\vartheta(u)-u}{u\log^2u}\dd u.
+\]
+Integration by parts using $R(u)=O(u^{3/2})$ bounds the last integral by $O(\sqrt t/\log^2 t)$ for large $t$. Integrating the first term in the same way gives
+\begin{equation}\label{prime}
+ E_1(T)=\int_2^T E(t)\dd t=
+ -\frac1{\log T}\left(\frac23 T^{3/2}+
+ \sum_\rho\frac{T^{1+\rho}}{\rho(1+\rho)}\right)
+ +O(T^{3/2}/\log^2 T).
+\end{equation}
+
+\heading{Integrating the kernel.}
+Twice integrating \eqref{Uform} by parts gives
+\[
+ U(X)=-X^{-1}\int_1^\infty E_1(Xu) f''(u)\dd u\qquad (X>2).
+\]
+There is no jump term since $f'(1)=0$. Both boundary terms vanish by the bounds above. For $0<\Re z<s$,
+\[
+ \int_0^\infty f(u)u^{z-1}\dd u=J_s(z).
+\]
+Indeed use $\Psi(v)=v-\Phi(v)$ and integrate $\frac1s\int_0^\infty\Psi(v)v^{-1-z/s}\dd v$ twice, with $\dd\Psi'=-\dd\Phi'$. Hence $\int_1^\infty u^{1+z}f''(u)\dd u=z(1+z)J_s(z)$. Insert \eqref{prime}. Replacing $1/\log(Xu)$ by $1/\log X$ costs $O_s(\sqrt X/\log^2 X)$ by the integrable logarithmic moment. The factor $2/3$ at $z=1/2$ becomes $1/2$ and we obtain \eqref{explicitU}.
+
+\heading{The uniform margin.}
+Put $h=s-1/2$. By Lemma~\ref{now},
+\[
+ \frac{|J_s(\rho)|}{b_s}\le \frac{h}{|\rho||s-\rho|}
+ \le \frac{\max(1/2,h)}{|\rho|^2}.
+\]
+The second inequality follows by squaring and comparing $h^2(1/4+\gamma^2)$ with $\max(1/4,h^2)(h^2+\gamma^2)$. Under RH,
+\[
+ \sum_\rho |\rho|^{-2}=2+\gamma_{\rm E}-\log(4\pi)<0.0462 .
+\]
+Indeed subtract the logarithmic derivatives at zero and one in the Hadamard product of $\xi(z)=z(z-1)\pi^{-z/2}\Gamma(z/2)\zeta(z)/2$. The difference $\xi'(1)/\xi(1)-\xi'(0)/\xi(0)$ equals $\sum_\rho1/(\rho(1-\rho))$ and is $2\xi'(1)/\xi(1)$ by symmetry. Expansion at one gives the stated constant. This proves \eqref{margin}.
+\end{proof}
+
+\subsection{Returning to each size}
+For any fixed $s>1/2$, set $L=\log N$, $T=T(L)$ and $X=X(L)$. We have $X/T\to1$ by \eqref{size}. Evaluate the upper estimate at $T$ and use the lower estimate at $X$, with $g_0(L)\le F_0(X)+X^{-s}L$. This yields
+\[
+ X^{-s}U(X)-o_s(T^{1/2-s}/\log T)\le\Delta_N
+ \le T^{-s}U(T)+o_s(T^{1/2-s}/\log T).
+\]
+Here $yn^{3/8}+y^2n=o_s(X^{1/2-s}/\log X)$. The oscillatory factor in \eqref{explicitU} is uniformly continuous in $\log X$ by uniform convergence, which gives the common leading expression
+\begin{equation}\label{sizeformula}
+ \Delta_N=\frac{T^{1/2-s}}{\log T}
+ \left(b_s+\sum_\rho J_s(\rho)T^{i\gamma}+o_s(1)\right).
+\end{equation}
+For $1/2<s\le22$ the factor on the right of \eqref{margin} multiplying $b_s$ is at most $21.5\cdot0.0462<1$. This proves the positivity assertion of Theorem~\ref{family}. In particular at $s=2$ the total oscillatory amplitude is at most $0.0693 b_2$. The margin is asymptotic and gives no explicit starting size.
+
+
+\section{Why the sign criterion has a restricted range}
+
+Under RH define the real function
+\[
+ V_s(t)=b_s+\sum_\rho J_s(\rho)\ee^{i\gamma t}.
+\]
+It is bounded, continuous and has mean $b_s$ on long intervals by uniform convergence. In particular its supremum is positive. For each fixed $s>1/2$ and any grid in Theorem~\ref{family},
+\begin{equation}\label{samplelimit}
+ \limsup_{j\to\infty}\big(\pm T_j^{s-1/2}\log T_j\,\Delta_{N_j}\big)
+  =\sup_{t\in\R}(\pm V_s(t)).
+\end{equation}
+Indeed, for any finite list of ordinates, simultaneous Dirichlet approximation supplies arbitrarily large positive translations on which all the corresponding phases are arbitrarily close to one. If the approximating integers stay bounded as the accuracy increases, one is an exact common period and one uses its multiples. By the uniform tail estimate, any value of $V_s$ recurs to arbitrary accuracy at arbitrarily large arguments. The gaps between consecutive $\log T_j$ tend to zero by the inverse estimate in Section~\ref{spectral}. Now use uniform continuity and \eqref{sizeformula}, whose derivation applies to every fixed $s>1/2$. This proves \eqref{samplelimit}. The positive supremum completes the proof of \eqref{recover} under RH.
+
+\begin{theorem}\label{large}
+For all sufficiently large fixed $s$ both signs of $\Delta_{N_j}$ occur infinitely often along every grid of Theorem~\ref{family}, unconditionally. More precisely, for either sign,
+\[
+ \liminf_{s\to\infty}\frac1{\log s}
+ \limsup_{j\to\infty}\big(\pm T_j^{s-1/2}\log T_j\,\Delta_{N_j}\big)
+ \ \ge\ \frac{\log 2}{2}.
+\]
+\end{theorem}
+\begin{proof}
+Off RH both inner upper limits are infinite by the oscillation theorem. Assume RH and put $H=s/\log s$. Uniformly for $|\gamma|\le H$ we have
+\begin{equation}\label{step}
+ J_s(\rho)=\frac{\log 2}{\rho}+O(1/s),\qquad b_s=O(1).
+\end{equation}
+In fact $\int_0^1 v\dd\Phi'(v)=\log 2$, and the derivative in $z/s$ of $\int_0^1 v^{1-z/s}\dd\Phi'(v)$ is uniformly bounded for $|z/s|\le1/2$. Use also $s/(s-z)=1+O(|z|/s)$.
+
+Convolve $V_s$ with the nonnegative probability density
+\[
+ \frac{H}{2\pi}\left(\frac{\sin(Ht/2)}{Ht/2}\right)^2 .
+\]
+This multiplies the coefficient of frequency $\gamma$ by $(1-|\gamma|/H)_+$. Denote the convolution by $V_{s,H}$. For fixed $a>0$, pair opposite ordinates in \eqref{step}. Since $\sum |\rho|^{-2}$ converges and $H\log H/s=O(1)$, we obtain
+\[
+ V_{s,H}(\pm a/H)=
+ \pm 2\log 2\sum_{0<\gamma\le H}
+ \left(1-\frac\gamma H\right)\frac{\sin(a\gamma/H)}{\gamma}+O(1).
+\]
+Here replacing $1/\rho$ by $1/(i\gamma)$ costs only a bounded total error. The Riemann--von Mangoldt counting formula~\cite{HSW} implies weak convergence of
+\[
+ (H\log H)^{-1}\sum_{0<\gamma\le H}\delta_{\gamma/H}
+ \quad\text{to}\quad \frac{\dd x}{2\pi}\quad\text{on }[0,1].
+\]
+This follows by testing intervals starting at zero. The function $(1-x)\sin(ax)/x$ extends continuously to zero. Since $\log H\sim\log s$, it follows that
+\[
+ \lim_{s\to\infty}\frac{\pm V_{s,H}(\pm a/H)}{\log s}
+ =\frac{\log 2}{\pi}\int_0^1(1-x)\frac{\sin(ax)}x\dd x .
+\]
+A positive average cannot exceed the supremum of the function being averaged. Apply this to $\pm V_s$, then let $a\to\infty$ using the Dirichlet integral. Equation \eqref{samplelimit} finishes the proof.
+\end{proof}
+
+The order of limits matters. The size tends to infinity at each fixed exponent. Neither independence of the zero ordinates nor a zero at the supremal real part is assumed. The argument does not locate the first exponent at which positivity fails.
+
+
+\section{Finite checks and scope}
+
+For $s=2$ we enumerated all downsets of size $N$ in the first $N-1$ coordinates for $2\le N\le8$. Through $N=5$ a separate search over all subsets of the prescribed size gave the same maxima. For each size we solved \eqref{T} and evaluated the benchmark both as written in \eqref{firstineq} and from $g_0+B_2$ on the log scale.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$N$& Downsets & $T$ & $\Lambda_2(N)$ & Benchmark & $\Delta_N$\\
+\midrule
+2 & 1 & 2.48383 & 1.25000 & 1.26060 & $-0.00845$\\
+3 & 1 & 3.06555 & 1.28467 & 1.33001 & $-0.03468$\\
+4 & 4 & 3.54209 & 1.38889 & 1.36581 & $+0.01675$\\
+5 & 13 & 3.94684 & 1.39088 & 1.38782 & $+0.00220$\\
+6 & 61 & 4.29951 & 1.39946 & 1.40282 & $-0.00240$\\
+7 & 306 & 4.61262 & 1.40699 & 1.41377 & $-0.00481$\\
+8 & 1,786 & 4.89459 & 1.44444 & 1.42216 & $+0.01555$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two log benchmarks agreed within $10^{-11}$. Quadrature gives $b_2\approx0.99649$. Both signs occur at these small sizes. The checks are floating-point diagnostics and give no evidence for an eventual sign.
+
+\heading{The prescribed matrix.}
+For \eqref{firstineq} with the construction of Corollary~\ref{one}, every prime $p_j\le Z$ gives a uniform bit. If there are $r$ such bits, the set is a product of the full $r$-cube and a smaller set. The test is constant along the cube. Both the top eigenvalue and the quotient equal those on the smaller set times $\prod_{j\le r}(1+p_j^{-2})$. Thus one can test much larger nominal sizes. The following table gives $\ell=\log_2 N$, the number $b$ of rows after removing the uniform factors, and the two comparisons with the benchmark.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$\ell$ & $r$ & $b$ & $\lambda_{\max}(K_N)$ & $R_N$ & Benchmark\\
+\midrule
+16 & 14 & 2 & 1.51393670 & 1.51339065 & 1.51286816\\
+32 & 29 & 2 & 1.51772717 & 1.51767081 & 1.51755554\\
+40 & 35 & 5 & 1.51827252 & 1.51821267 & 1.51821973\\
+56 & 48 & 34 & 1.51886936 & 1.51883847 & 1.51885946\\
+80 & 70 & 110 & 1.51925227 & 1.51923649 & 1.51925170\\
+112 & 99 & 736 & 1.51946634 & 1.51945921 & 1.51946867\\
+\bottomrule
+\end{tabular}
+\end{center}
+These entries concern the prescribed supports. The equivalence concerns eventual behavior. We verify the final reversal separately below.
+
+\clearpage
+\subsection{An interval certificate at a large finite size}
+
+\begin{proposition}\label{certificate}
+For $s=B=2$ and $N=2^{112}$ the prescribed matrix of Corollary~\ref{one} satisfies
+\[
+ R_N\le\lambda_{\max}(K_N)<1.5194665<1.5194670<
+ \frac{15}{\pi^2}\exp\left(-\int_2^\infty\frac{1-a((T/t)^2)}{t^2\log t}\dd t\right).
+\]
+\end{proposition}
+\begin{proof}[Computer-assisted proof]
+The script \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/blob/v1.0.0/checks/certificate.py}{\texttt{checks/certificate.py}} uses 144-bit Arb ball arithmetic~\cite{Arb} for comparisons of real functions, followed by integer arithmetic for the matrix. We describe the inequalities so the computation can be reproduced without trusting any floating-point root or eigenvalue approximation.
+
+\heading{Smooth benchmark.}
+Take $T_0=487$, $x_j=12j/8192$ for $0\le j\le8192$, $t_0=T_0$ and $t_j=T_0\sqrt{\sinh(x_j)/x_j}$ for positive $j$. Up to $T_0$ integrate the constant entropy against $\dd t/\log t$ using $\Ei(\log t)$. On each interval $[t_j,t_{j+1}]$ upper bound the entropy and $1/\log t$ at the left endpoint. For the loss integral use $1-\sech x_{j+1}$ and $1/\log t_j$, integrating $t^{-2}$ exactly. Beyond the last point $b$ use the bounds $4T_0^4/(3b^3\log b)$ for the entropy tail and $1/(b\log b)$ for the loss tail. These finite sums give $L_0(487)<77.514<112\log2$ and a lower bound greater than $1.5194670$ for the benchmark at $487$. Since $T>487$ and the benchmark increases with $T$, this suffices.
+
+\heading{Support.}
+For the first $12\,545$ primes the two choices $Z=528.877777$ and $528.877778$ give entropies strictly below and above $112\log2$ respectively. Each positive inversion of $x/\sinh x$ is enclosed by verifying its defining inequalities at two rational endpoints. Monotonicity then encloses the root for every intermediate $Z$. There are $99$ uniform factors. Starting with the information of the all-zero word, adjoin each successive nonuniform prime to every surviving word whenever addition of $2x((Z/p_j)^2)$ stays below $L$. Every comparison is strict in the interval computation. Once even the least possible information exceeds $L$ after such an addition, all later primes can be omitted. The resulting reduced set has $736$ elements.
+
+\heading{Integer bound.}
+Write $C=\prod_{j\le99}(1+p_j^{-2})$. The file \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/blob/v1.0.0/evidence/positive.json}{\texttt{evidence/positive.json}} supplies a positive integer vector $w$ in increasing order of the reduced divisors. For $D=10^{30}$ put $M_{ab}=\lceil D\gcd(a,b)^4/(a b)^2\rceil$. Exact integer comparisons give $C(Mw)_a<1.5194665\,D w_a$ in every row. The weighted maximum norm, or the eigenvector equation at a largest ratio of absolute amplitude to $w_a$, now gives the result.
+\end{proof}
+
+\heading{Formal scope.}
+The bundled file \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/blob/v1.0.0/lean/Grid.lean}{\texttt{Grid.lean}} verifies the two-pair compression inequality, fourth-power spacing, a mean-value estimate for the sampling loss, the two inequalities transferring signs with given errors, and scalar steps in the zero-sum bound. The file \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/blob/v1.0.0/lean/Certificate.lean}{\texttt{Certificate.lean}} checks the positive-vector bound, the support count, the rounding inequality and the final rational separation. Arb and integer computations are external to Lean. The asymptotic arguments, zero formulas and RH equivalences remain written proofs. The sources use \href{https://github.com/leanprover/lean4/tree/5045d0056413266e57c625dcd7c365b10e377c52}{Lean 4.34.1} and \href{https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612}{Mathlib at revision \texttt{d13f23b7}}.
+
+\clearpage
+\section*{Sources and verification}
+The \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/releases/tag/v1.0.0}{GitHub release} of this preprint includes the \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/blob/v1.0.0/A-Single-Size-GCD-Matrix-Criterion-for-the-Riemann-Hypothesis.tex}{\LaTeX{} source}, \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/blob/v1.0.0/README.md}{reproduction instructions} and \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/tree/v1.0.0/checks}{computational checks}. The Lean modules are \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/blob/v1.0.0/lean/Grid.lean}{\texttt{Grid.lean}} and \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/blob/v1.0.0/lean/Certificate.lean}{\texttt{Certificate.lean}}. The \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/blob/v1.0.0/checks/lean.py}{replay script} records the \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/blob/v1.0.0/evidence/lean.txt}{axiom reports} and \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/blob/v1.0.0/evidence/kernel.txt}{kernel replay}. These checks cover selected steps of the written proofs.
+
+\section*{Generative AI disclosure}
+OpenAI Codex contributed substantially to the mathematical development, proof checking, literature search, exposition, Lean files and numerical tests. This preprint awaits independent mathematical and author review.
+
+\begin{thebibliography}{10}\raggedright
+\bibitem{ABS} C. Aistleitner, I. Berkes and K. Seip, \emph{GCD sums from Poisson integrals and systems of dilated functions}. \href{https://arxiv.org/abs/1210.0741}{arXiv:1210.0741}.
+\bibitem{airy} R. Gounder and S. Schmidt, \emph{Sharp Airy corrections for cube spectra and extremal G\'al matrices}, \href{https://github.com/Kohze/airy-corrections-gal-matrices/releases/tag/v1.0.0}{Preprint v1.0.0 (2026)}.
+\bibitem{weighted} R. Gounder and S. Schmidt, \emph{Which weighted G\'al sums determine a prime distribution?} \href{https://github.com/Kohze/weighted-gal-sums-prime-distributions/releases/tag/v1.0.0}{Preprint v1.0.0 (2026)}.
+\bibitem{HSW} E. Hasanalizade, Q. Shen and P.-J. Wong, \emph{Counting zeros of the Riemann zeta function}. \href{https://arxiv.org/abs/2107.06506}{arXiv:2107.06506}.
+\bibitem{Arb} F. Johansson, \emph{Arb. Efficient arbitrary-precision midpoint-radius interval arithmetic}. \href{https://arxiv.org/abs/1611.02831}{arXiv:1611.02831}.
+\bibitem{Johnston} D. R. Johnston, \emph{On the average value of $\pi(t)-\operatorname{li}(t)$}, Canad. Math. Bull. 66 (2023). \href{https://doi.org/10.4153/S0008439522000212}{doi:10.4153/S0008439522000212}.
+\bibitem{LR} M. Lewko and M. Radziwi\l\l, \emph{Refinements of G\'al's theorem and applications}. \href{https://arxiv.org/abs/1408.2334}{arXiv:1408.2334}.
+\bibitem{Petrov} V. V. Petrov, \emph{Limit Theorems of Probability Theory. Sequences of Independent Random Variables}, Oxford University Press (1995).
+\bibitem{Pintz} J. Pintz, \emph{On an assertion of Riemann concerning the distribution of prime numbers}, Acta Math. Hungar. 58 (1991), 383--387.
+\bibitem{Titch} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, second edition revised by D. R. Heath-Brown, Oxford University Press (1986).
+\end{thebibliography}
+\end{document}
