@@ -3,19 +3,19 @@
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amsthm,mathtools}
 \usepackage{newtxtext,newtxmath,microtype,booktabs,xcolor,fancyhdr}
-\definecolor{ink}{HTML}{12344D}
-\definecolor{sea}{HTML}{076660}
-\usepackage[colorlinks=true,urlcolor=sea,citecolor=ink,linkcolor=ink,pdfencoding=auto,bookmarksopen=false]{hyperref}
+\definecolor{ink}{gray}{0}
+\definecolor{sea}{gray}{0.30}
+\usepackage[hidelinks,pdfencoding=auto,bookmarksopen=false]{hyperref}
 \hypersetup{
   pdftitle={A single-size GCD matrix criterion for the Riemann hypothesis},
   pdfauthor={Robin Gounder and Samuel Schmidt},
-  pdfsubject={Research preprint v1.0.0, 30 December 2026},
+  pdfsubject={Mathematics preprint},
   pdfkeywords={Gál matrices, Riemann hypothesis, spectral radius, localization, prime zeta function}}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\color{ink}A GCD matrix criterion for RH}
-\fancyhead[R]{\small\color{sea}R. Gounder and S. Schmidt}
+\fancyhead[L]{\small\color{black}A GCD matrix criterion for RH}
+\fancyhead[R]{\small\color{black}R. Gounder and S. Schmidt}
 \fancyfoot[R]{\textcolor{ink}{\thepage}}
-\fancyfoot[L]{\footnotesize\color{ink}30 December 2026}
+\fancyfoot[L]{\footnotesize\color{black}\href{https://doi.org/10.5281/zenodo.25807007}{doi:10.5281/zenodo.25807007}}
 \renewcommand{\headrulewidth}{0.3pt}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -36,18 +36,18 @@
 \newcommand{\asym}{\asymp}
 \newcommand{\ex}{\mathbb E}
 \newcommand{\Var}{\operatorname{Var}}
-\newcommand{\heading}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\quad}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{\color{black}#1}\quad}
 \setlength{\emergencystretch}{2em}
 \setlength{\parskip}{3pt plus 1pt minus 1pt}
 \setlength{\parindent}{1.2em}
 \widowpenalty=10000 \clubpenalty=10000 \raggedbottom
 \allowdisplaybreaks[2]
-\title{\vspace{-32pt}\bfseries\color{ink}A single-size GCD matrix criterion\\[3pt] for the Riemann hypothesis}
+\title{\vspace{-32pt}\bfseries\color{black}A single-size GCD matrix criterion\\[3pt] for the Riemann hypothesis}
 \author{Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\\[4pt]
 {\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
 {\small\textsuperscript{2}Cornell University}\\[2pt]
 {\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
-\date{\small Research preprint v1.0.0\quad 30 December 2026\vspace{-5pt}}
+\date{}
 \newcommand{\HH}{\mathcal H}
 \newcommand{\MM}{\mathcal M}
 \newcommand{\PP}{\mathbb P}
@@ -59,13 +59,17 @@
 \DeclareMathOperator{\Ei}{Ei}
 \newcommand{\Lstar}{L_{\rm p}}
 \newcommand{\LiTwo}{\operatorname{li}_2}
+\hypersetup{pdfsubject={Mathematics preprint (10.5281/zenodo.25807007)},
+  pdfkeywords={GCD matrices, Riemann hypothesis, spectral radius, Rayleigh quotient, oscillation, MSC2020 11M26, 11C20, 15A18}}
 \begin{document}
 \maketitle
+\enlargethispage{-19pt}
 
 
 \begin{abstract}
 We give an eventual inequality equivalent to the Riemann hypothesis using the largest eigenvalue of a finite rational matrix chosen from an explicit family. At each size the benchmark depends only on ordinary real integrals and $15/\pi^2$. A prescribed Rayleigh quotient on a single set of divisors suffices. For any fixed positive integer $k$ it suffices to test sizes $N=2^{m^k}$ for all sufficiently large integers $m$. If the hypothesis fails, the inequality changes direction infinitely often even along these sizes. The growth exponent of the discrepancy recovers the supremum of the real parts of the nontrivial zeta zeros. We also show that all sufficiently large fixed matrix exponents produce both signs unconditionally.
-\par\medskip\noindent\textit{Keywords.} GCD matrix, Riemann hypothesis, spectral radius, prime squares, oscillation.
+\par\medskip\noindent\textit{Keywords.} GCD matrices, Riemann hypothesis, spectral radius, Rayleigh quotient, oscillation.
+\par\smallskip\noindent\textit{2020 Mathematics Subject Classification.} Primary 11M26. Secondary 11C20, 15A18.
 \end{abstract}
 
 \section{A finite test}
@@ -143,6 +147,16 @@ For every fixed $s>1/2$ one has unconditionally
  \frac{\log(1+T_j^s|\Delta_{N_j}|)}{\log T_j}=\Theta .}
 \end{equation}
 \end{theorem}
+
+\heading{How sparse may the sampled sizes be?}
+Put $N_j=2^{j^k}$ for an integer $k\ge1$. Then
+$\log N_{j+1}-\log N_j=O_k(j^{k-1})$. For $k>1$ this gives
+the stated condition with $\delta=1/k$, and for $k=1$ any
+$0<\delta<1$ works. In contrast, $N_j=2^{2^j}$ gives a gap
+equal to $\log N_j$ and is outside this criterion.
+The quantifier in the equivalence concerns the entire tail of
+the chosen sequence. No finite list of successful comparisons
+establishes the eventual inequality.
 
 At the minimizing $T$, $g_0(\log N)=\int_2^\infty a((T/t)^s)t^{-s}\dd t/\log t$. For $s>1$, $\Ei((1-s)\log2)=-\int_2^\infty t^{-s}\dd t/\log t$. Thus \eqref{firstineq} follows from Theorem~\ref{family} and $\zeta(2)/\zeta(4)=15/\pi^2$. The upper endpoint $22$ is a convenient choice obtained from an absolute estimate over zeros. We do not claim a transition there. Theorem~\ref{large} below shows that eventual positivity fails for all sufficiently large fixed $s$, even on RH. To check the mesh for $2^{m^k}$, take first differences of $m^k\log2$ and choose $0<\delta<1/k$.
 
@@ -495,6 +509,11 @@ A positive average cannot exceed the supremum of the function being averaged. Ap
 The order of limits matters. The size tends to infinity at each fixed exponent. Neither independence of the zero ordinates nor a zero at the supremal real part is assumed. The argument does not locate the first exponent at which positivity fails.
 
 
+\paragraph{Relation to a subsequent preprint.}
+The rank-one case over $\mathbb Q$ of the zero-location claim in~\cite{ATCVII}, applied to the trivial character, would give RH.
+Indeed, the completed $L$-function in this case is $\pi^{-s/2}\Gamma(s/2)\zeta(s)$, whose prefactor has neither zeros nor poles in the open critical strip. The forward implications of Theorems~\ref{first} and~\ref{family} would therefore give \eqref{firstineq} and eventual positivity of $\Delta_N$ for each fixed $1/2<s\le 22$ in Theorem~\ref{family}, including along the stated sparse sequences. Corollary~\ref{one} would give the corresponding matrix and Rayleigh quotient tests.
+Our proofs of the equivalences do not use the claims of~\cite{ATCVII}.
+
 \section{Finite checks and scope}
 
 For $s=2$ we enumerated all downsets of size $N$ in the first $N-1$ coordinates for $2\le N\le8$. Through $N=5$ a separate search over all subsets of the prescribed size gave the same maxima. For each size we solved \eqref{T} and evaluated the benchmark both as written in \eqref{firstineq} and from $g_0+B_2$ on the log scale.
@@ -545,7 +564,7 @@ For $s=B=2$ and $N=2^{112}$ the prescribed matrix of Corollary~\ref{one} satisfi
 \]
 \end{proposition}
 \begin{proof}[Computer-assisted proof]
-The script \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/blob/v1.0.0/checks/certificate.py}{\texttt{checks/certificate.py}} uses 144-bit Arb ball arithmetic~\cite{Arb} for comparisons of real functions, followed by integer arithmetic for the matrix. We describe the inequalities so the computation can be reproduced without trusting any floating-point root or eigenvalue approximation.
+The script \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/blob/v1.0.2/checks/certificate.py}{\texttt{checks/certificate.py}} uses 144-bit Arb ball arithmetic~\cite{Arb} for comparisons of real functions, followed by integer arithmetic for the matrix. We describe the inequalities so the computation can be reproduced without trusting any floating-point root or eigenvalue approximation.
 
 \heading{Smooth benchmark.}
 Take $T_0=487$, $x_j=12j/8192$ for $0\le j\le8192$, $t_0=T_0$ and $t_j=T_0\sqrt{\sinh(x_j)/x_j}$ for positive $j$. Up to $T_0$ integrate the constant entropy against $\dd t/\log t$ using $\Ei(\log t)$. On each interval $[t_j,t_{j+1}]$ upper bound the entropy and $1/\log t$ at the left endpoint. For the loss integral use $1-\sech x_{j+1}$ and $1/\log t_j$, integrating $t^{-2}$ exactly. Beyond the last point $b$ use the bounds $4T_0^4/(3b^3\log b)$ for the entropy tail and $1/(b\log b)$ for the loss tail. These finite sums give $L_0(487)<77.514<112\log2$ and a lower bound greater than $1.5194670$ for the benchmark at $487$. Since $T>487$ and the benchmark increases with $T$, this suffices.
@@ -554,20 +573,25 @@ Take $T_0=487$, $x_j=12j/8192$ for $0\le j\le8192$, $t_0=T_0$ and $t_j=T_0\sqrt{
 For the first $12\,545$ primes the two choices $Z=528.877777$ and $528.877778$ give entropies strictly below and above $112\log2$ respectively. Each positive inversion of $x/\sinh x$ is enclosed by verifying its defining inequalities at two rational endpoints. Monotonicity then encloses the root for every intermediate $Z$. There are $99$ uniform factors. Starting with the information of the all-zero word, adjoin each successive nonuniform prime to every surviving word whenever addition of $2x((Z/p_j)^2)$ stays below $L$. Every comparison is strict in the interval computation. Once even the least possible information exceeds $L$ after such an addition, all later primes can be omitted. The resulting reduced set has $736$ elements.
 
 \heading{Integer bound.}
-Write $C=\prod_{j\le99}(1+p_j^{-2})$. The file \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/blob/v1.0.0/evidence/positive.json}{\texttt{evidence/positive.json}} supplies a positive integer vector $w$ in increasing order of the reduced divisors. For $D=10^{30}$ put $M_{ab}=\lceil D\gcd(a,b)^4/(a b)^2\rceil$. Exact integer comparisons give $C(Mw)_a<1.5194665\,D w_a$ in every row. The weighted maximum norm, or the eigenvector equation at a largest ratio of absolute amplitude to $w_a$, now gives the result.
+Write $C=\prod_{j\le99}(1+p_j^{-2})$. The file \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/blob/v1.0.2/evidence/positive.json}{\texttt{evidence/positive.json}} supplies a positive integer vector $w$ in increasing order of the reduced divisors. For $D=10^{30}$ put $M_{ab}=\lceil D\gcd(a,b)^4/(a b)^2\rceil$. Exact integer comparisons give $C(Mw)_a<1.5194665\,D w_a$ in every row. The weighted maximum norm, or the eigenvector equation at a largest ratio of absolute amplitude to $w_a$, now gives the result.
 \end{proof}
 
 \heading{Formal scope.}
-The bundled file \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/blob/v1.0.0/lean/Grid.lean}{\texttt{Grid.lean}} verifies the two-pair compression inequality, fourth-power spacing, a mean-value estimate for the sampling loss, the two inequalities transferring signs with given errors, and scalar steps in the zero-sum bound. The file \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/blob/v1.0.0/lean/Certificate.lean}{\texttt{Certificate.lean}} checks the positive-vector bound, the support count, the rounding inequality and the final rational separation. Arb and integer computations are external to Lean. The asymptotic arguments, zero formulas and RH equivalences remain written proofs. The sources use \href{https://github.com/leanprover/lean4/tree/5045d0056413266e57c625dcd7c365b10e377c52}{Lean 4.34.1} and \href{https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612}{Mathlib at revision \texttt{d13f23b7}}.
+The bundled file \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/blob/v1.0.2/lean/Grid.lean}{\texttt{Grid.lean}} verifies the two-pair compression inequality, fourth-power spacing, a mean-value estimate for the sampling loss, the two inequalities transferring signs with given errors, and scalar steps in the zero-sum bound. The file \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/blob/v1.0.2/lean/Certificate.lean}{\texttt{Certificate.lean}} checks the positive-vector bound, the support count, the rounding inequality and the final rational separation. Arb and integer computations are external to Lean. The asymptotic arguments, zero formulas and RH equivalences remain written proofs. The sources use \href{https://github.com/leanprover/lean4/tree/5045d0056413266e57c625dcd7c365b10e377c52}{Lean 4.34.1} and \href{https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612}{Mathlib at revision \texttt{d13f23b7}}.
 
 \clearpage
 \section*{Sources and verification}
-The \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/releases/tag/v1.0.0}{GitHub release} of this preprint includes the \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/blob/v1.0.0/A-Single-Size-GCD-Matrix-Criterion-for-the-Riemann-Hypothesis.tex}{\LaTeX{} source}, \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/blob/v1.0.0/README.md}{reproduction instructions} and \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/tree/v1.0.0/checks}{computational checks}. The Lean modules are \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/blob/v1.0.0/lean/Grid.lean}{\texttt{Grid.lean}} and \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/blob/v1.0.0/lean/Certificate.lean}{\texttt{Certificate.lean}}. The \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/blob/v1.0.0/checks/lean.py}{replay script} records the \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/blob/v1.0.0/evidence/lean.txt}{axiom reports} and \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/blob/v1.0.0/evidence/kernel.txt}{kernel replay}. These checks cover selected steps of the written proofs.
+\noindent\textit{GitHub repository.}\quad{\small\url{https://github.com/Kohze/single-size-gcd-matrix-criterion}}
+
+The \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/releases/tag/v1.0.0}{earlier GitHub release v1.0.0} includes the \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/blob/v1.0.2/A-Single-Size-GCD-Matrix-Criterion-for-the-Riemann-Hypothesis.tex}{original \LaTeX{} source}, \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/blob/v1.0.2/README.md}{reproduction instructions} and \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/tree/v1.0.0/checks}{computational checks}. The Lean modules are \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/blob/v1.0.2/lean/Grid.lean}{\texttt{Grid.lean}} and \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/blob/v1.0.2/lean/Certificate.lean}{\texttt{Certificate.lean}}. The \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/blob/v1.0.2/checks/lean.py}{replay script} records the \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/blob/v1.0.2/evidence/lean.txt}{axiom reports} and \href{https://github.com/Kohze/single-size-gcd-matrix-criterion/blob/v1.0.2/evidence/kernel.txt}{kernel replay}. These checks cover selected steps of the written proofs.
+
+The \href{https://doi.org/10.5281/zenodo.25807007}{Zenodo record} contains the source for this edition.
 
 \section*{Generative AI disclosure}
 OpenAI Codex contributed substantially to the mathematical development, proof checking, literature search, exposition, Lean files and numerical tests. This preprint awaits independent mathematical and author review.
 
-\begin{thebibliography}{10}\raggedright
+\small
+\begin{thebibliography}{10}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}\raggedright
 \bibitem{ABS} C. Aistleitner, I. Berkes and K. Seip, \emph{GCD sums from Poisson integrals and systems of dilated functions}. \href{https://arxiv.org/abs/1210.0741}{arXiv:1210.0741}.
 \bibitem{airy} R. Gounder and S. Schmidt, \emph{Sharp Airy corrections for cube spectra and extremal G\'al matrices}, \href{https://github.com/Kohze/airy-corrections-gal-matrices/releases/tag/v1.0.0}{Preprint v1.0.0 (2026)}.
 \bibitem{weighted} R. Gounder and S. Schmidt, \emph{Which weighted G\'al sums determine a prime distribution?} \href{https://github.com/Kohze/weighted-gal-sums-prime-distributions/releases/tag/v1.0.0}{Preprint v1.0.0 (2026)}.
@@ -578,5 +602,6 @@ OpenAI Codex contributed substantially to the mathematical development, proof ch
 \bibitem{Petrov} V. V. Petrov, \emph{Limit Theorems of Probability Theory. Sequences of Independent Random Variables}, Oxford University Press (1995).
 \bibitem{Pintz} J. Pintz, \emph{On an assertion of Riemann concerning the distribution of prime numbers}, Acta Math. Hungar. 58 (1991), 383--387.
 \bibitem{Titch} E. C. Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, second edition revised by D. R. Heath-Brown, Oxford University Press (1986).
+\bibitem{ATCVII} OpenAI, \emph{The grand Riemann hypothesis and the generalized Ramanujan conjecture}, The arithmetic tensor curve, VII, preprint, 30 December 2026 edition, \href{https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/VII/paper.tex}{GitHub manuscript of 31 December 2026}, theorem on the grand Riemann hypothesis.
 \end{thebibliography}
 \end{document}

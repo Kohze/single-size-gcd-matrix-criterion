@@ -9,10 +9,10 @@ authors:
 - given-names: Samuel
   family-names: Schmidt
   affiliation: Vaionex Corporation, Cornell University
-version: 1.0.0
-date-released: '2026-12-30'
+version: 1.0.2
+date-released: '2027-01-01'
 repository-code: https://github.com/Kohze/single-size-gcd-matrix-criterion
-url: https://github.com/Kohze/single-size-gcd-matrix-criterion/releases/tag/v1.0.0
+url: https://github.com/Kohze/single-size-gcd-matrix-criterion/releases/tag/v1.0.2
 abstract: We give an eventual inequality equivalent to the Riemann hypothesis using
   a prescribed finite GCD matrix and a benchmark defined by real integrals. A prescribed
   Rayleigh quotient on a single divisor set also suffices.
@@ -34,5 +34,5 @@ preferred-citation:
     affiliation: Vaionex Corporation, Cornell University
   year: 2026
   month: 12
-  url: https://github.com/Kohze/single-size-gcd-matrix-criterion/releases/download/v1.0.0/A-Single-Size-GCD-Matrix-Criterion-for-the-Riemann-Hypothesis.pdf
-  notes: Research preprint, version 1.0.0
+  url: https://github.com/Kohze/single-size-gcd-matrix-criterion/releases/download/v1.0.2/A-Single-Size-GCD-Matrix-Criterion-for-the-Riemann-Hypothesis.pdf
+  notes: Research preprint, version 1.0.2
