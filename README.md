@@ -9,6 +9,19 @@ We give an eventual inequality equivalent to the Riemann hypothesis using a pres
 
 The equivalence is a criterion for the Riemann hypothesis. Its eventual sign is unresolved. The finite check at size 2^112 illustrates why a single reversal does not decide the asymptotic assertion.
 
+## Publication timeline (UTC)
+
+| Public record | Timestamp (UTC) | Evidence |
+| --- | --- | --- |
+| [Original matrix paper](https://github.com/Kohze/single-size-gcd-matrix-criterion/releases/tag/v1.0.0) | 2026-12-30 00:38:07 | [GitHub release metadata](https://api.github.com/repos/Kohze/single-size-gcd-matrix-criterion/releases/tags/v1.0.0), `published_at`, `immutable: true` |
+| [OpenAI, The arithmetic tensor curve, Paper VII](https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/VII/paper.tex) | 2026-12-31 22:12:31 | [First commit for this manuscript](https://github.com/openai/math/commit/c2ab1aacf3956511db957253dc2a81f987ce529a), [committer date](https://api.github.com/repos/openai/math/commits?path=preprints/The-arithmetic-tensor-curve-December-30-2026/VII/paper.tex&until=2026-12-31T23:59:59Z) |
+
+The original release precedes the recorded commit by **45 h 34 min 24 s**. Paper VII bears an edition date of 30 December 2026. A commit timestamp alone cannot establish the date of first circulation elsewhere. The results are distinct. Our original paper gives matrix criteria, and the [later comparison](https://github.com/Kohze/single-size-gcd-matrix-criterion/releases/tag/v1.0.2) explains what the claim in Paper VII would imply for them.
+
+[Original PDF](https://github.com/Kohze/single-size-gcd-matrix-criterion/releases/download/v1.0.0/A-Single-Size-GCD-Matrix-Criterion-for-the-Riemann-Hypothesis.pdf) SHA-256  
+`d92a3a9e9b7ff322fbe6a750badb0a9dd23b473ff0140ae202de98be42da039b`
+
+
 ## Formal checks
 
 The modules check bounds for sampling, compression, sign transfer and the algebra of the finite certificate. Interval arithmetic and integer comparisons also run outside Lean. The zero formulas and equivalences remain written proofs.
@@ -50,7 +63,3 @@ pdflatex -interaction=nonstopmode -halt-on-error A-Single-Size-GCD-Matrix-Criter
 ## Generative AI disclosure
 
 OpenAI Codex contributed substantially to the mathematical development, proof checking, literature search, exposition, Lean files and numerical tests. This preprint awaits independent mathematical and author review.
-
-## Publication history
-
-The [original public release](https://github.com/Kohze/single-size-gcd-matrix-criterion/releases/tag/v1.0.0) appeared on 30 December 2026. This revision explains conditional consequences of [OpenAI’s Paper VII](https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/VII/paper.tex), added to GitHub on 31 December 2026. The proofs of the matrix criteria remain independent of those claims.
